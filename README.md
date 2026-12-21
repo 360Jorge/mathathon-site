@@ -1,3 +1,17 @@
+# A Square and a Sphere
+
+Jorge Guzman's mathematical research notebook. The homepage serves the approved redesign from `public/research-site/` via a Next.js rewrite. The previous homepage is available at `/legacy`; the original Next.js routes and MDX files remain intact.
+
+- `public/research-site/app.js`: current research pages and notebook entries
+- `public/research-site/math.js`: limited, exact-integer Gram matrix and norm-two-vector explorer
+- `public/research-site/archive/source.json`: snapshot of original MDX drafts and historical verification records
+- `public/research-site/style.css`: shared design
+- `npm install`, then `npm run dev`; use `npm run build` to check the Next.js production build
+
+The calculator checks only the first stages of Algorithm 7.6. It does not classify geometric components. Round 1 historical results and AI attribution are linked to the original research repository.
+
+## Original project README (historical)
+
 # Hassett divisors and cubic fourfold rationality
 
 Notes and code toward understanding the lattice picture behind Hassett divisors in the moduli space of cubic fourfolds. Built for the Caltech Mathathon (theme: "Old Problems, New Proofs").
@@ -52,3 +66,4 @@ AI assistants have been used for topic selection, planning, and drafting the sit
 ## Contact and license
 
 Author: Jorge. Add contact details here. License: not yet chosen.
+
