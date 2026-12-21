@@ -1,7 +1,14 @@
 {
   "name": "mathathon-site",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "predev": "node scripts/copy-katex.mjs",
+    "prebuild": "node scripts/copy-katex.mjs",
+    "prestart": "node scripts/copy-katex.mjs"
+  },
   "dependencies": {
     "next": "^15.0.0",
     "react": "^19.0.0",
