@@ -15,7 +15,7 @@ const card=t=>'<article class="card">'+tag(t.status,t.type)+'<div class="subhead
 const notes=[
 {id:"lattices-from-scratch",title:"Lattices from scratch",meta:"December 2026 · Lattice theory · Round 2",type:"learning",status:"Learning note",desc:"Real versus integral bases, and the geometry of sublattices."},
 {id:"sublattice-index",title:"The index of a sublattice",meta:"Lattice theory · Round 2",type:"draft",status:"Planned",desc:"How can we measure what is missing from a sublattice?"},
-{id:'primitive',title:'When does a sublattice miss points?',meta:'December 2026 · Lattice theory · Round 2',type:'proof',status:'Proof sketch',desc:'Primitive sublattices and saturation.'},
+{id:'primitive',title:'Primitivity of sublattices',meta:'December 2026 · Lattice theory · Round 2',type:'learning',status:'Learning note',desc:'Algebraic and geometric characterizations, with proofs.'},
 {id:'torsion',title:'Why saturation is about torsion',meta:'December 2026 · Lattice theory · Round 2',type:'proof',status:'Proof sketch',desc:'Translate geometry into quotient groups.'},
 {id:'isotropic',title:'From isotropic subgroups to overlattices',meta:'December 2026 · Lattice theory · Round 2',type:'draft',status:'Next question',desc:'Read the discriminant bilinear form.'},
 {id:'gap',title:'What would count as a better explanation?',meta:'December 2026 · Understanding Challenge',type:'draft',status:'Exploratory',desc:'Identify an explanation gap before proposing a result.'},
@@ -30,14 +30,13 @@ function verificationTable(includePending=true){return '<div class="tablebox"><t
 function verification(){return page('Verification ledger','Keep published claims, recorded program outputs, and new checks separate.',verificationTable()+note('<strong>Regression checks are not a formal correctness proof.</strong> These results come from the Round 1 report and check_output.txt. The new explorer does not reproduce full component counts.')+'<div class="prose"><h2>Evidence vocabulary</h2><p>'+tag('Proved','proved')+' An argument is provided. '+tag('Cited','cited')+' A result is imported from literature. '+tag('Computed','computed')+' Calculation or program output, with scope identified. '+tag('Guess','guess')+' Conjectural interpretation. '+tag('Black box','blackbox')+' A dependency not yet understood. '+tag('Draft','draft')+' Incomplete or pending review.</p><h2>Source records</h2><ul><li>'+ext(repo+'/blob/main/report.pdf','Round 1 report')+'</li><li>'+ext(repo+'/blob/main/check_output.txt','Recorded execution output')+'</li><li>'+ext('https://arxiv.org/abs/2103.09132','Yang–Yu, On lattice polarizable cubic fourfolds')+'</li><li>'+ext('https://arxiv.org/abs/1205.0237','ABBVA, Cubic fourfolds containing a plane and a quintic del Pezzo surface')+'</li><li>'+ext('https://www.math.brown.edu/bhassett/papers/cubics/cubic.pdf','Hassett, Special cubic fourfolds')+'</li></ul><details><summary>Original website verification ledger (before Round 1 updates)</summary><pre>'+esc(JSON.stringify(source.verification,null,2))+'</pre></details><details><summary>Recorded Python execution output</summary><pre>'+esc(source.output)+'</pre></details></div>')}
 function notebook(){return page('Research notebook','Questions, proof attempts, gaps in understanding, and connections between the two research projects.','<div class="filter" id="filters"><button class="selected" data-filter="all">All entries</button><button data-filter="journey">Research journey</button><button data-filter="round2">Round 2</button><button data-filter="understanding">Understanding Challenge</button><button data-filter="original">Original archive</button></div><div id="notelist">'+notelist('all')+'</div>'+note('Entries draw on research discussions with AI. Approved learning notes are distinguished from draft or planned entries; AI assistance remains attributed.'))}
 function notelist(f){return (f==='original'?'':[notes.find(n=>n.id==='how-it-started'),...notes.filter(n=>n.id!=='how-it-started')].filter(n=>f==='all'||(f==='journey'?n.id==='how-it-started':f==='understanding'?n.id==='gap':n.id!=='gap'&&n.id!=='how-it-started')).map(n=>entry(n.id,n.title,n.meta,n.status,n.type==='proof'?'proved':n.type==='history'?'archive':n.type==='learning'?'':'draft')).join(''))+((f==='all'||f==='original')?sourceEntries.filter(x=>x.section==='notebook').map(x=>entry(x.id,x.meta.title,'October 20, 2026 · Original notebook','Archive','archive')).join(''):'')}
-function concepts(){return page('Concepts & articles','The shared foundations behind both research projects. Existing drafts are retained, with new notes clearly distinguished.','<h2>Lattice theory</h2>'+sourceEntries.filter(x=>x.section==='concepts').map(x=>entry(x.id,x.meta.title,x.meta.oneLine,'Original draft','archive')).join('')+notes.slice(0,5).map(n=>entry(n.id,n.title,n.desc,n.status,n.type==='proof'?'proved':n.type==='learning'?'':'draft')).join('')+'<div class="section"><h2>Original explanatory posts</h2>'+sourceEntries.filter(x=>x.section==='posts').map(x=>entry(x.id,x.meta.title,x.meta.summary,'Draft','draft')).join('')+'</div>')}
+function concepts(){return page('Concepts & articles','The shared foundations behind both research projects. Existing drafts are retained, with new notes clearly distinguished.','<h2>Foundations</h2>'+foundationEntries()+'<h2>Lattice theory</h2>'+sourceEntries.filter(x=>x.section==='concepts').map(x=>entry(x.id,x.meta.title,x.meta.oneLine,'Original draft','archive')).join('')+notes.slice(0,5).map(n=>entry(n.id,n.title,n.desc,n.status,n.type==='proof'?'proved':n.type==='learning'?'':'draft')).join('')+'<div class="section"><h2>Original explanatory posts</h2>'+sourceEntries.filter(x=>x.section==='posts').map(x=>entry(x.id,x.meta.title,x.meta.summary,'Draft','draft')).join('')+'</div>')}
 const noteBodies={
 'how-it-started':"<p>After being accepted to the Caltech Mathathon, I faced my first challenge: choosing a mathematical problem.</p><p>I wanted something ambitious enough to sustain two months of research, but accessible enough to make meaningful preliminary progress during the competition.</p><p>My interests in the Hodge conjecture and cubic fourfold rationality led me toward algebraic geometry, despite gaps in my mathematical background.</p><h2>Finding a direction</h2><p>During my initial discussions with Claude, we explored several possible research directions:</p><ul><li>Representation theory and Burnside’s theorem.</li><li>Classification of compact surfaces.</li><li>Sharkovskii’s theorem and dynamical systems.</li><li>Hodge theory and cubic fourfold rationality.</li></ul><p>Rather than choosing a topic solely based on what I already knew, I wanted to use the Mathathon as an opportunity to explore mathematics I genuinely wanted to understand.</p><h2>A promising research question</h2><p>This led to Hassett divisors and, eventually, Yang–Yu’s Algorithm 7.6 for determining the irreducible components of their intersections.</p><p>The objective was not to prove a new theorem, but to understand existing mathematics, reproduce published results, and develop an interactive computational tool supported by an accessible mathematical explanation.</p><h2>Understanding before automation</h2><p>AI can assist with exploring mathematical ideas, performing computations, organizing research notes and communicating results. However, developing mathematical understanding remains my responsibility.</p><p>This notebook documents that process through my questions, attempts, discoveries and ongoing discussions with AI assistants.</p><h2>What followed</h2><ul><li><strong>October:</strong> The original research website was created.</li><li><strong>November:</strong> Round 1 focused on computational reproduction and the presentation at Caltech.</li><li><strong>December:</strong> Round 2 shifted toward deeper mathematical understanding, lattice theory and computational verification.</li></ul><p>What began as a conversation about choosing a competition problem has gradually become a broader investigation into mathematics, computation and the process of understanding itself.</p><div class=\"notice\"><strong>Source and AI disclosure.</strong> Based on selected material from the original pre-Mathathon conversations with Claude. Organized and drafted with ChatGPT using Jorge’s questions, decisions and research experience. This is a retrospective summary, not a full transcript.</div><p>Continue with <a href=\"#round1\">Round 1</a> or <a href=\"#round2\">Round 2</a>.</p>",
-primitive:'<p><strong>Question.</strong> What does it mean for a sublattice to be primitive?</p><p>Take M = ℤ² and L = ℤ(2,2). The point (1,1) belongs to M and lies in the real span of L, but not in L. The saturation fills those missing ambient lattice points.</p><div class="lattice-demo"><div><canvas id="lattice0" aria-label="Even diagonal lattice points highlighted, odd points missing"></canvas><small>L = ℤ(2,2)</small></div><div><canvas id="lattice1" aria-label="Every diagonal lattice point highlighted"></canvas><small>Lˢᵃᵗ = ℤ(1,1)</small></div></div><div class="formula">L<sup>sat</sup> = span<sub>ℝ</sub>(L) ∩ M</div><p><strong>Proof sketch.</strong> If L equals this intersection and nv ∈ L for v ∈ M and nonzero integer n, then v = (1/n)nv belongs to the real span of L. Hence v is in L. Conversely, an ambient lattice point in that real span has rational coordinates in a lattice basis of L (solve the integer linear system over ℚ); clearing denominators gives nv ∈ L. If L is primitive, v ∈ L.</p><p>Next: '+link('torsion','translate primitivity into quotient groups')+'.</p>',
 torsion:'<p><strong>Question.</strong> Why does saturation have anything to do with torsion?</p><div class="formula">L primitive in M ⇔ M/L is torsion-free</div><p><strong>Proof sketch.</strong> Let g = v + L ∈ M/L. If ng = 0 for a nonzero integer n, then nv ∈ L. Primitivity forces v ∈ L, so g = 0.</p><p>Conversely, if nv ∈ L and M/L is torsion-free, then n(v+L)=0 implies v+L=0, hence v∈L. That is exactly primitivity.</p><p>For L = ℤ(2,2) ⊂ ℤ², the nonzero coset (1,1)+L has order 2. It is the algebraic trace of a missing lattice point.</p><p>Next: '+link('isotropic','how overlattices are described by isotropic subgroups')+'.</p>',
 isotropic:'<p><strong>Question.</strong> Is saturation the same idea as using isotropic subgroups?</p><p>Not exactly. Saturation is relative to a specified ambient lattice. The discriminant group of a nondegenerate integral lattice L is L*/L, where L* consists of rational vectors pairing integrally with L.</p><p>For an integral overlattice N with L ⊆ N ⊆ L*, the subgroup N/L must have zero induced bilinear pairing modulo ℤ on every pair of its elements. Conversely, the inverse image of such a subgroup gives an integral overlattice. Even lattices additionally involve a quadratic-form condition.</p>'+note('<strong>Study note.</strong> Understand and verify the correspondence carefully before using it as part of the Algorithm 7.6 explanation. This is a draft mathematical explanation, not a completed proof.')+'<p>Next: compute a small discriminant group and inspect the pairing.</p>',
 gap:'<p><strong>Question.</strong> Can a known mathematical idea be explained in a way that reveals why the structures are connected, rather than merely rephrasing a theorem?</p><p>Candidate direction: Kuznetsov’s rationality conjecture. First establish what the precise result or explanation gap is, identify authoritative sources, and examine challenge eligibility. Then choose a bounded target that can be independently evaluated.</p>'+note('This is a proposed direction. No submission, proof, or confirmed novelty is asserted.',true)};
-function newNote(id){if(id==="lattices-from-scratch")return latticeScratch();if(id==="sublattice-index")return page('The index of a sublattice','Lattice theory · Round 2','<article class="prose">'+tag('Planned','draft')+'<p>This entry is reserved for a future discussion.</p><p>'+link('lattices-from-scratch','Back to Lattices from scratch')+'</p></article>','Notebook / Lattice theory');let n=notes.find(n=>n.id===id);if(n.type==='history')return page(n.title,n.meta,'<article class="prose">'+tag(n.status,'archive')+noteBodies[id]+'</article>','Notebook / Research journey');return page(n.title,n.meta,'<article class="prose">'+tag(n.status,n.type==='proof'?'proved':n.type==='learning'?'':'draft')+note('Draft based on December discussions · prepared with ChatGPT for Jorge’s review. Proof sketches are arguments in the note, not independently peer reviewed.')+noteBodies[id]+'</article>','Notebook')}
+function newNote(id){if(id==="primitive")return primitiveNote();if(id==="lattices-from-scratch")return latticeScratch();if(id==="sublattice-index")return page('The index of a sublattice','Lattice theory · Round 2','<article class="prose">'+tag('Planned','draft')+'<p>This entry is reserved for a future discussion.</p><p>'+link('lattices-from-scratch','Back to Lattices from scratch')+'</p></article>','Notebook / Lattice theory');let n=notes.find(n=>n.id===id);if(n.type==='history')return page(n.title,n.meta,'<article class="prose">'+tag(n.status,'archive')+noteBodies[id]+'</article>','Notebook / Research journey');return page(n.title,n.meta,'<article class="prose">'+tag(n.status,n.type==='proof'?'proved':n.type==='learning'?'':'draft')+note('Draft based on December discussions · prepared with ChatGPT for Jorge’s review. Proof sketches are arguments in the note, not independently peer reviewed.')+noteBodies[id]+'</article>','Notebook')}
 function renderOriginal(x){let md=x.body;const stripped=esc(md).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/&lt;Claim status=&quot;(.*?)&quot;&gt;([\s\S]*?)&lt;\/Claim&gt;/g,(_,s,c)=>'<div class="notice">'+tag(s,s)+' '+c+'</div>').replace(/&lt;ConceptLink slug=&quot;lattice&quot; \/&gt;/g,link('original-lattice','Lattice')).replace(/&lt;(Sidenote|Confusion|Exercise|Solution)&gt;([\s\S]*?)&lt;\/\1&gt;/g,(_,s,c)=>s==='Solution'?'<details><summary>Solution</summary>'+c+'</details>':'<div class="notice"><strong>'+s+'</strong> '+c+'</div>');return page(x.meta.title,x.meta.summary||x.meta.oneLine||'Original website · October 20, 2026','<article class="prose">'+tag('Original draft','archive')+note('Preserved from the original website. TODOs and unfinished template text are intentionally retained. Mathematical expressions are rendered with KaTeX; the original MDX remains available below.')+(x.id==='original-lattices-from-scratch'?'<p>'+link('lattices-from-scratch','Read the current learning note','button secondary')+'</p>':'')+'<div style="white-space:pre-wrap">'+stripped+'</div><details><summary>Original MDX source (unchanged)</summary><pre>'+esc(x.raw)+'</pre></details><p>'+ext(siteRepo+'/blob/main/'+x.path,'View original on GitHub')+'</p></article>','Original archive')}
 function about(){return page('About the project','A Square and a Sphere is a mathematical research notebook by Jorge Guzman.','<div class="prose"><p>Inspired by the perspective of <em>Flatland</em>, the project documents an effort to understand the lattice picture behind Hassett divisors, cubic fourfold rationality, and the process of mathematical discovery.</p><p>Jorge is an applied mathematics graduate interested in pure mathematics, computation, and AI-assisted understanding. The objective is to explain existing results clearly, develop reproducible experiments, and be explicit about what is still unknown.</p><h2>Repositories</h2><p>'+ext(siteRepo,'Original website source')+'</p><p>'+ext(repo,'Mathathon Round 1 research and computation')+'</p><h2>Transparency</h2>'+link('ai-use','AI use and attribution','button secondary')+'<p class="footnote">The original Next.js pages and source materials are retained in the website archive.</p></div>')}
 function aiUse(){return page('AI use & attribution','A record of how AI tools contributed, and of what the participant verified or studied.','<div class="prose"><h2>Topic selection and research origins</h2><p>Claude assisted during the initial exploration of topics and planning before the Mathathon. See <a href="#how-it-started">How it all started</a> for the curated retrospective. The full conversation is not published.</p><h2>Original website</h2><p>The original AI-use page documented assistance with topic selection, reading plans, and submission drafting, with claims checked against cited papers.</p><h2>Round 1</h2><p>Open Math OS, using DeepSeek V4.1 Flash, generated the original Python script and initial report. ChatGPT assisted with explanation, review, and editing of the submission materials. Jorge directed the investigation, studied the mathematics and interpreted the results. See '+ext(repo+'/blob/main/report.tex','the original report attribution')+'.</p><h2>This redesign</h2><p>ChatGPT generated the preview interface, draft summaries of recent mathematical discussions, and the limited JavaScript explorer. Archive entries retain original text and the old status. New notes and wording await Jorge’s review. The explorer implements limited matrix tests, not the full Python program.</p>'+note('No original theorem, independent proof of the classification, or formal certification of the Python implementation is asserted.')+'<p>'+ext(siteRepo+'/tree/main/ai-logs','Original AI-log directory')+'</p></div>')}
@@ -50,6 +49,117 @@ function canvas(id){const c=document.getElementById(id);if(!c)return;const w=c.c
 function drawChart(rows,t){let z=canvas('detChart');if(!z)return;let {ctx,w,h}=z, max=Math.max(...rows.map(r=>r.det),1),min=Math.min(...rows.map(r=>r.det),0),scale=(h-43)/(max-min),zero=18+max*scale,step=(w-24)/rows.length;ctx.strokeStyle='#b5c2b8';ctx.beginPath();ctx.moveTo(12,zero);ctx.lineTo(w-12,zero);ctx.stroke();ctx.font='11px system-ui';ctx.fillStyle='#52635c';ctx.fillText('det Gτ',12,12);rows.forEach((r,i)=>{let x=12+i*step,y=zero-r.det*scale;ctx.fillStyle=r.t===t?'#b88442':r.det>0?'#56836c':'#ae6862';ctx.fillRect(x+step*.13,Math.min(y,zero),step*.74,Math.max(1,Math.abs(y-zero)));if(rows.length<=17||i%Math.ceil(rows.length/12)===0||r.t===t){ctx.fillStyle='#52635c';ctx.textAlign='center';ctx.fillText(r.t,x+step/2,h-5)}})}
 function drawHero(){let z=canvas('heroCanvas');if(!z)return;let {ctx,w,h}=z;ctx.strokeStyle='#9ab09e';ctx.lineWidth=.8;const cx=w*.7,cy=h*.49,r=Math.min(w*.24,h*.39);ctx.save();ctx.translate(w*.24,h*.44);ctx.transform(1,.36,-.65,.68,0,0);let gap=Math.min(w*.065,28);for(let x=-4;x<=4;x++){ctx.beginPath();ctx.moveTo(x*gap,-4*gap);ctx.lineTo(x*gap,4*gap);ctx.stroke();ctx.beginPath();ctx.moveTo(-4*gap,x*gap);ctx.lineTo(4*gap,x*gap);ctx.stroke()}for(let x=-4;x<=4;x++)for(let y=-4;y<=4;y++){ctx.beginPath();ctx.arc(x*gap,y*gap,2,0,Math.PI*2);ctx.fillStyle='#658b73';ctx.fill()}ctx.fillStyle='#547a6250';ctx.fillRect(-gap,-gap,3*gap,3*gap);ctx.strokeStyle='#426c54';ctx.lineWidth=1.8;ctx.strokeRect(-gap,-gap,3*gap,3*gap);ctx.restore();ctx.fillStyle='#e8eee5';ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#315e4d';ctx.lineWidth=1.5;ctx.stroke();ctx.lineWidth=.75;for(let i=-3;i<=3;i++){let a=i*Math.PI/8, ry=r*Math.cos(a)*.26;ctx.beginPath();ctx.ellipse(cx,cy+r*Math.sin(a)*.92,r*Math.cos(a),ry,0,0,Math.PI*2);ctx.stroke()}for(let i=1;i<=4;i++){ctx.beginPath();ctx.ellipse(cx,cy,r*i/5,r,0,0,Math.PI*2);ctx.stroke()}ctx.strokeStyle='#b88442';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(cx,cy,r,r*.34,-.32,0,Math.PI*2);ctx.stroke();ctx.font='italic 14px Georgia';ctx.fillStyle='#315e4d';ctx.fillText('L ⊂ ℝ²',w*.1,h*.91);ctx.fillText('S²',cx+r*.72,cy+r*.95)}
 function drawLattice(){for(let k=0;k<2;k++){let z=canvas('lattice'+k);if(!z)continue;let {ctx,w,h}=z,s=Math.min(w,h)*.16,ox=w/2,oy=h/2;ctx.strokeStyle='#aebeb0';ctx.beginPath();ctx.moveTo(ox-2.5*s,oy+2.5*s);ctx.lineTo(ox+2.5*s,oy-2.5*s);ctx.stroke();for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){ctx.beginPath();ctx.arc(ox+i*s,oy-j*s,i===j?5:2.5,0,Math.PI*2);ctx.fillStyle=i===j&&(k===1||i%2===0)?'#315e4d':i===j?'#d5ad70':'#b3c0b2';ctx.fill();if(i===j&&k===0&&i%2!==0){ctx.strokeStyle='#96642c';ctx.stroke()}}}}
+function primitivePlot(step){
+  const coords=Array.from({length:7},(_,i)=>i-3);
+  return '<div class="prim-plot" role="img" aria-label="'+(step===1?'Every integer point on the diagonal is included':'Only even diagonal points are included; odd diagonal points are missing')+'"><span class="prim-axis h"></span><span class="prim-axis v"></span><span class="prim-diagonal"></span>'+coords.flatMap(y=>coords.map(x=>'<span class="prim-dot '+(x===y?(x%step===0?'in':'missing'):'ambient')+'" style="--x:'+x+';--y:'+y+'"></span>')).join('')+'</div>';
+}
+function primitiveNote(){
+return page('Primitivity of sublattices','December 2026 · Lattice theory · Round 2','<article class="prose primitive-article">'+tag('Learning note')+note('Based on Jorge’s selected screenshots of our December discussions. Organized and illustrated with ChatGPT, and reviewed and approved by Jorge. The proofs below establish a standard lattice-theoretic characterization; no new theorem or independent peer review is claimed.')+String.raw`
+<p>In <a href="#lattices-from-scratch">Lattices from scratch</a>, we saw that two linearly independent integer vectors can generate only some integer points. Here we investigate a different property: when is a sublattice primitive?</p>
+<nav class="prim-contents" aria-label="Contents of this note"><button data-prim-jump="prim-algebra">Algebraic perspective</button><button data-prim-jump="prim-geometry">Geometric perspective</button><button data-prim-jump="prim-proof">Proof of equivalence</button></nav>
+<h2 id="prim-algebra">The algebraic perspective</h2>
+<p>Recall our earlier lattice, generated by two vectors:</p>
+\[L=\mathbb Z(1,1)+\mathbb Z(1,-1)\subseteq\mathbb Z^2.\]
+<p>We already know that \((1,0)\notin L\). But doubling the vector gives</p>
+\[2(1,0)=(2,0)=(1,1)+(1,-1)\in L.\]
+<p>A vector outside the sublattice has an integer multiple inside it. This observation motivates the definition.</p>
+<div class="notice"><strong>Definition.</strong> A sublattice \(L\subseteq M\) is <em>primitive in</em> \(M\) if for every \(v\in M\) and every positive integer \(n\),
+\[nv\in L\implies v\in L.\]</div>
+<details><summary>Why must n be nonzero?</summary><p>If we allowed \(n=0\), then \(0v=0\in L\) for every \(v\in M\). The implication would force \(v\in L\) for every \(v\in M\), leaving only \(L=M\). Choosing positive integers instead of all nonzero integers is just a convention: if a negative multiple belongs to \(L\), so does its opposite.</p></details>
+<h3>Two sublattices, one diagonal</h3>
+\[L_1=\mathbb Z(1,1),\qquad L_2=\mathbb Z(2,2),\qquad M=\mathbb Z^2.\]
+<div class="lp-comparison prim-figures"><figure>`+primitivePlot(1)+String.raw`<figcaption><strong>\(L_1\) — primitive</strong><span>Every ambient point on the line is included.</span></figcaption></figure><figure>`+primitivePlot(2)+String.raw`<figcaption><strong>\(L_2\) — not primitive</strong><span>Every other ambient point on the line is missing.</span></figcaption></figure></div>
+<div class="prim-legend"><span><i class="in"></i> Included</span><span><i class="missing"></i> Missing in the span</span><span><i class="ambient"></i> Other ambient points</span></div>
+<h3>Disproving primitivity: one counterexample is enough</h3>
+<p>For \(L_2\), we need a vector \(v\in M\), with \(v\notin L_2\), and an integer \(n>0\) such that \(nv\in L_2\).</p>
+<blockquote class="prim-quote"><p>“Okay, so we have that 2(1,1)=(2,2) is in L_2 but (1,1) is not in L_2.”</p><cite>Jorge · original discussion</cite></blockquote>
+<p>Take \(v=(1,1)\) and \(n=2\). If \((1,1)=k(2,2)\) for an integer \(k\), then \(2k=1\), so \(k=1/2\notin\mathbb Z\), a contradiction. Thus \(L_2\) is not primitive.</p>
+<h3>Proving primitivity: a universal argument</h3>
+<p>To prove that \(L_1\) is primitive, checking a single point is not enough. Take an arbitrary \(v=(a,b)\in\mathbb Z^2\) and assume \(nv\in L_1\) for some \(n>0\). Then for some \(k\in\mathbb Z\),</p>
+\[n(a,b)=k(1,1).\]
+<p>Comparing coordinates yields \(na=k=nb\). Since \(n\ne0\), we obtain \(a=b\).</p>
+<blockquote class="prim-quote"><p>“We have that a=b, so (a,b)=(a,a)=a(1,1) and since a is in Z, (a,b) is in L_1”</p><cite>Jorge · original discussion</cite></blockquote>
+<p>Therefore \(v=a(1,1)\in L_1\). Since \(v\) and \(n\) were arbitrary under the hypothesis, \(L_1\) is primitive. \(\square\)</p>
+
+<h2 id="prim-geometry">The geometric perspective</h2>
+<p>Both examples have the same <a href="#concept-span">real span</a>:</p>
+\[\operatorname{span}_{\mathbb R}(L_1)=\operatorname{span}_{\mathbb R}(L_2).\]
+<p>Yet one is primitive and the other is not. Looking at the diagrams prompted an intuition:</p>
+<blockquote class="prim-quote"><p>“For a sublattice to be primitive it must not miss lattice points”</p><cite>Jorge · original discussion</cite></blockquote>
+<p>The important qualification is <em>within its real span</em>. For example, \((1,0)\notin L_1\), but that does not violate primitivity: it is not on the line spanned by \(L_1\).</p>
+<div class="notice"><strong>The geometric characterization.</strong> A primitive sublattice contains every ambient lattice point that lies in its real span.
+\[L\text{ primitive in }M\iff L=\operatorname{span}_{\mathbb R}(L)\cap M.\]</div>
+<p>This is the intuition we want to justify rather than simply memorize.</p>
+
+<h2 id="prim-proof">Proving the equivalence</h2>
+<h3>From geometry to algebra</h3>
+<p>Assume \(L=\operatorname{span}_{\mathbb R}(L)\cap M\). Let \(v\in M\) and suppose \(nv\in L\) for some positive integer \(n\). We seek to prove that \(v\in L\).</p>
+<p>Since \(nv\in L\subseteq\operatorname{span}_{\mathbb R}(L)\), closure under real scalar multiplication gives</p>
+\[v=\underbrace{\frac1n}_{\text{real scalar}}\,\underbrace{(nv)}_{\text{in the real span}}\in\operatorname{span}_{\mathbb R}(L).\]
+<div class="prim-learning"><strong>Learning moment: avoid circular reasoning.</strong><p>At first, Jorge suggested that \(v\) was already in \(L\). But that is what we are trying to prove. We only know that \(nv\in L\). Dividing by \(n\) is allowed in the real span, not necessarily in the lattice itself.</p></div>
+<p>Combining \(v\in M\) with \(v\in\operatorname{span}_{\mathbb R}(L)\), we obtain</p>
+\[v\in\operatorname{span}_{\mathbb R}(L)\cap M=L.\]
+<p>Therefore \(L\) is primitive in \(M\). \(\square\)</p>
+
+<h3>The converse: from algebra to geometry</h3>
+<p>Assume instead that \(L\) is primitive. To establish equality of the two sets, it suffices to prove both inclusions.</p>
+<p><strong>First inclusion.</strong> For every sublattice, \(L\subseteq\operatorname{span}_{\mathbb R}(L)\) and \(L\subseteq M\). Thus</p>
+\[L\subseteq\operatorname{span}_{\mathbb R}(L)\cap M.\]
+<p>Notice that primitivity was not needed.</p>
+<p><strong>Reverse inclusion.</strong> Let \(v\in\operatorname{span}_{\mathbb R}(L)\cap M\). Write it in an integral basis \(v_1,\ldots,v_k\) of \(L\):</p>
+\[v=a_1v_1+\cdots+a_kv_k,\qquad a_i\in\mathbb R.\]
+<p>If we can choose a positive integer \(n\) with \(na_i\in\mathbb Z\) for every \(i\), then</p>
+\[nv=(na_1)v_1+\cdots+(na_k)v_k\in L.\]
+<p>Primitivity would immediately imply \(v\in L\). But can we always find such an \(n\)? This is the key obstacle.</p>
+<h3>Why rational coefficients matter</h3>
+<div class="prim-compare"><div><strong>Rational coefficients</strong>\[a_1=\frac12,\quad a_2=\frac34\]<p>Choose \(n=4\): \(na_1=2\) and \(na_2=3\).</p></div><div><strong>An irrational coefficient</strong>\[a_1=\sqrt2,\quad a_2=\frac34\]<p>No positive integer \(n\) makes \(n\sqrt2\) an integer: otherwise \(\sqrt2=m/n\in\mathbb Q\).</p></div></div>
+<p>So merely belonging to a real span is not sufficient to clear denominators. We need to use the additional hypothesis \(v\in M\).</p>
+
+<h3>Returning to our original example</h3>
+<p>For the checkerboard lattice, represent an arbitrary integer point \((x,y)\) as</p>
+\[\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}x\\y\end{pmatrix}.\]
+<p>Solving the two coordinate equations gives the answer Jorge found:</p>
+\[a=\frac{x+y}{2},\qquad b=\frac{x-y}{2}.\]
+<p>Since \(x,y\in\mathbb Z\), both coefficients are rational. Multiplication by 2 clears their denominators.</p>
+<p>This example suggests the general principle: <a href="#concept-inverse">an invertible integer matrix has a rational inverse</a>.</p>
+<div class="prim-learning"><strong>Learning moment: what do we know about the determinant?</strong><p>Jorge asked whether the determinant was rational or integral. If \(A=\begin{pmatrix}p&q\\r&s\end{pmatrix}\) has integer entries, \(\det A=ps-qr\in\mathbb Z\). More generally, determinants and all cofactors of an integer matrix are integers. Therefore, if the determinant is nonzero,</p>
+\[A^{-1}=\frac{1}{\det A}\operatorname{adj}(A)\]
+<p>has rational entries, but not necessarily integer entries.</p></div>
+<p>Consequently, if \(A\) is square and invertible and \(Ac=v\) has an integer right-hand side, then \(c=A^{-1}v\in\mathbb Q^k\).</p>
+
+<h3>What if the lattice has smaller rank?</h3>
+<p>A sublattice need not have the same rank as its ambient lattice. Consider</p>
+\[L=\mathbb Z(1,1,0)+\mathbb Z(0,1,1)\subseteq\mathbb Z^3.\]
+\[A=\begin{pmatrix}1&0\\1&1\\0&1\end{pmatrix}.\]
+<p>The columns are independent, so \(\operatorname{rank}A=\operatorname{rank}L=2\), while \(\operatorname{rank}M=3\). Adding the generator \((1,2,1)=(1,1,0)+(0,1,1)\) changes neither rank nor the lattice itself: it is already an integer combination of the generators.</p>
+<p>For \((x,y,z)\in\mathbb Z^3\) in the real span, the equations are \(a=x\), \(a+b=y\), \(b=z\). But \(A\) is rectangular, so it has no ordinary two-sided inverse.</p>
+<blockquote class="prim-quote"><p>“Intuition only. But I think we should pick a=x and b=z and we make a square matrix [[1 0],[0 1]]”</p><cite>Jorge · original discussion</cite></blockquote>
+<figure class="prim-matrix-fig"><div class="prim-matrix-layout"><div><div class="prim-matrix-label">Original matrix A</div><div class="prim-matrix"><span class="chosen">1</span><span class="chosen">0</span><span>1</span><span>1</span><span class="chosen">0</span><span class="chosen">1</span></div></div><div class="prim-arrow"><span>Rows 1 and 3</span><b aria-hidden="true">→</b></div><div><div class="prim-matrix-label">Square submatrix B</div><div class="prim-matrix"><span class="chosen">1</span><span class="chosen">0</span><span class="chosen">0</span><span class="chosen">1</span></div></div></div><figcaption>Choosing two independent rows produces an invertible square matrix, with \(\det B=1\).</figcaption></figure>
+<p>The deeper reason is that <a href="#concept-rank">row rank equals column rank</a>. A matrix of rank 2 has two independent rows, which in this example determine both unknowns.</p>
+<h3>The general argument</h3>
+<p>Let \(M\) have rank \(m\) and \(L\) rank \(k\le m\). If \(k=0\), the claim is immediate, since the real span is zero. Otherwise, express the chosen basis of \(L\) in an integral basis of \(M\). The resulting basis matrix \(A\in\mathbb Z^{m\times k}\) has rank \(k\).</p>
+<p>With respect to the same ambient basis, the vector \(v\in M\) has integer coordinate vector \(u\in\mathbb Z^m\), and our equation becomes</p>
+\[Ac=u,\qquad c=(a_1,\ldots,a_k)^T\in\mathbb R^k.\]
+<p>Choose \(k\) independent rows of \(A\), forming an invertible \(k\times k\) integer matrix \(B\). Select the same coordinates of \(u\), producing \(w\in\mathbb Z^k\). Thus</p>
+\[Bc=w,\qquad c=B^{-1}w.\]
+<p>Since \(B^{-1}\) has rational entries and \(w\) has integer entries, every coefficient of \(c\) is rational. The main obstacle has been overcome.</p>
+
+<h3>Clearing denominators and finishing the proof</h3>
+<p>Write \(a_i=p_i/q_i\), with \(p_i\in\mathbb Z\) and \(q_i>0\) integral. We need an integer divisible by each denominator. Choosing</p>
+\[n=\operatorname{lcm}(q_1,\ldots,q_k)\]
+<p>ensures that \(na_i\in\mathbb Z\) for every \(i\).</p>
+<div class="prim-learning"><strong>Learning moment: LCM, not GCD.</strong><p>For denominators 2 and 3, the GCD is 1 and does not clear either denominator. Their LCM is 6: \(6(1/2)=3\) and \(6(1/3)=2\). Any common positive multiple would work; the least one is a convenient choice.</p></div>
+<p>Now</p>
+\[nv=\sum_{i=1}^k(na_i)v_i\in L.\]
+<p>Since \(L\) is primitive and \(v\in M\), we conclude that \(v\in L\). This establishes the reverse inclusion \(\operatorname{span}_{\mathbb R}(L)\cap M\subseteq L\), completing the proof of the equivalence. \(\square\)</p>
+<div class="prim-theorem"><span>Established result</span>\[\boxed{L\text{ primitive in }M\iff L=\operatorname{span}_{\mathbb R}(L)\cap M}\]</div>
+<h2>Why this matters</h2>
+<p>The original intuition about missing lattice points now has a mathematical justification. The proof connects integer coefficients, linear independence, rank, determinants, rationality and divisibility. It also motivates saturation: \(L^{\mathrm{sat}}=\operatorname{span}_{\mathbb R}(L)\cap M\) fills precisely the missing ambient points in the real span.</p>
+<p>There is a third equivalent characterization, using the quotient \(M/L\). We will explore it in a separate note.</p>
+<p><a href="#torsion">Next: Why saturation is about torsion</a></p><p><a href="#lattices-from-scratch">Return to Lattices from scratch</a> · <a href="#sublattice-index">The index of a sublattice</a></p></article>`,'Notebook / Lattice theory');
+}
+function bindPrimitiveNote(){document.querySelectorAll('[data-prim-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.primJump)?.scrollIntoView({behavior:'smooth',block:'start'}));}
+
 function latticePointPlot(kind){
   const coords=Array.from({length:9},(_,i)=>i-4);
   const dots=coords.flatMap(y=>coords.map(x=>{
@@ -94,7 +204,7 @@ function latticeScratch(){
   </section>
   <h2>Where this leads</h2>
   <p>These examples distinguish a basis over the real numbers from an integral basis. They set up two next questions: how can we measure what is missing from a sublattice, and when is a sublattice primitive?</p>
-  <p>`+link('sublattice-index','The index of a sublattice')+String.raw` — planned.</p><p>`+link('primitive','When does a sublattice miss points?')+String.raw`</p>
+  <p>`+link('sublattice-index','The index of a sublattice')+String.raw` — planned.</p><p>`+link('primitive','Primitivity of sublattices')+String.raw`</p>
   <p class="footnote">Further sections on Gram matrices and discriminants are still to be developed. The original K₂₀ worked-example draft remains in the archive.</p><p>`+link('original-lattices-from-scratch','View the original draft')+'</p></article>','Notebook / Lattice theory');
 }
 function bindLatticeScratch(){
@@ -115,7 +225,112 @@ function bindLatticeScratch(){
  select(1,0);
 }
 
-const routes={home,research,round1,round2,understanding,notebook,concepts,lab,verification,about,'ai-use':aiUse,posts:concepts};
+const foundationEntries=()=>entry('concept-span','Linear span','Real coefficients, integer points, and the geometry of lattices.','Concept')+entry('concept-rank','Rank','Independent directions, matrix rank, and integral bases.','Concept')+entry('concept-inverse','Inverse of an integer matrix','Minors, cofactors, adjugates, and exact matrix inverses.','Concept');
+const conceptPage=(title,desc,body)=>page(title,desc,'<article class="prose primitive-article">'+tag('Foundation')+note('Based on the December learning discussions, with additional examples and interactive explanations prepared with ChatGPT, then reviewed and approved by Jorge. This is a learning resource, not an independently peer-reviewed publication.')+body+'<p><a href="#concepts">All concepts</a> · <a href="#primitive">Primitivity of sublattices</a></p></article>','Concepts / Lattice theory');
+function spanPlot(step,line=false){
+ const dots=Array.from({length:9},(_,i)=>i-4).filter(x=>x%step===0).map(x=>'<span class="prim-dot in" data-coordinate="'+x+'" style="left:'+(50+12*x)+'%;top:'+(50-12*x)+'%" title="('+x+', '+x+')"></span>').join('');
+ return '<div class="prim-plot" role="img" aria-label="Diagonal lattice with generator ('+step+', '+step+')">'+
+ '<div class="prim-axis h"></div><div class="prim-axis v"></div>'+(line?'<div class="span-line"></div>':'')+dots+'</div>';
+}
+function conceptSpan(){return conceptPage('Linear span','From discrete lattice points to continuous vector spaces.',String.raw`
+<h2>Definition</h2><p>For a set of vectors \(S=\{v_1,\ldots,v_k\}\) in a real vector space, its real span is the set of every real linear combination:</p>
+\[\operatorname{span}_{\mathbb R}(S)=\left\{\sum_{i=1}^k a_iv_i:a_i\in\mathbb R\right\}.\]
+<p>The subscript tells us which coefficients we may use. Integer combinations of the same vectors give their integral span, which we use to generate a lattice.</p>
+<h2>Discrete points versus a continuous line</h2>
+\[L_1=\mathbb Z(1,1)=\{(a,a):a\in\mathbb Z\}.\]
+\[\operatorname{span}_{\mathbb R}(L_1)=\{(a,a):a\in\mathbb R\}.\]
+<div class="lp-comparison prim-figures"><figure>`+spanPlot(1)+String.raw`<figcaption><strong>Integer combinations</strong>Discrete points</figcaption></figure><figure>`+spanPlot(1,true)+String.raw`<figcaption><strong>Real combinations</strong>Entire continuous line</figcaption></figure></div>
+<div class="tablebox"><table><thead><tr><th>Vector</th><th>In \(L_1\)?</th><th>In its real span?</th></tr></thead><tbody><tr><td>\((1,1)\)</td><td>Yes</td><td>Yes</td></tr><tr><td>\((2,2)\)</td><td>Yes</td><td>Yes</td></tr><tr><td>\((0.5,0.5)\)</td><td>No</td><td>Yes</td></tr><tr><td>\((\pi,\pi)\)</td><td>No</td><td>Yes</td></tr><tr><td>\((1,2)\)</td><td>No</td><td>No</td></tr></tbody></table></div>
+<h2>Different lattices, the same span</h2>
+\[L_2=\mathbb Z(2,2)\ne L_1.\]
+<p>But \(b(2,2)=2b(1,1)\), and \(2b\) ranges over every real number as \(b\) does. Thus</p>
+\[\operatorname{span}_{\mathbb R}(L_1)=\operatorname{span}_{\mathbb R}(L_2).\]
+<blockquote class="prim-quote"><p>“They are equal because both of them span the same space if we take as coefficients the real numbers.”</p><cite>Jorge · original discussion</cite></blockquote>
+<div class="concept-lab"><h3>Explore the generator</h3><p>Scale the diagonal generator by a positive integer. The points change, while the real line remains fixed.</p><label for="span-step">Generator scale: <strong id="span-value">2</strong></label><input id="span-step" type="range" min="1" max="4" step="1" value="2"><div class="span-scale-buttons" role="group" aria-label="Choose generator scale"><button type="button" data-span-scale="1" aria-pressed="false">1</button><button type="button" data-span-scale="2" aria-pressed="true">2</button><button type="button" data-span-scale="3" aria-pressed="false">3</button><button type="button" data-span-scale="4" aria-pressed="false">4</button></div><div class="span-interactive" id="span-plot">`+spanPlot(2,true)+String.raw`</div><div id="span-result" aria-live="polite">Generator (2, 2). The point (1, 1) is missing from the lattice, but belongs to its real span. Five lattice points are visible.</div></div>
+<p>Real span measures the directions available, not how densely the lattice fills those directions. This motivates <a href="#concept-rank">rank</a> and the geometric characterization of <a href="#primitive">primitivity</a>.</p>`)}
+function bindSpan(){
+ const slider=$('#span-step'), value=$('#span-value'), plot=$('#span-plot'), result=$('#span-result');
+ const buttons=[...document.querySelectorAll('[data-span-scale]')];
+ function update(raw){
+   const k=Number(raw);
+   if(!Number.isInteger(k)||k<1||k>4)return;
+   slider.value=String(k);
+   slider.setAttribute('aria-valuetext','Generator ('+k+', '+k+')');
+   value.textContent=String(k);
+   plot.innerHTML=spanPlot(k,true);
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.spanScale)===k)));
+   result.textContent='Generator ('+k+', '+k+'). The point (1, 1) '+(k===1?'belongs to the lattice.':'is missing from the lattice, but belongs to its real span.')+' Visible lattice points: '+(2*Math.floor(4/k)+1)+'.';
+ }
+ slider.addEventListener('input',()=>update(slider.value));
+ slider.addEventListener('change',()=>update(slider.value));
+ buttons.forEach(b=>b.addEventListener('click',()=>update(b.dataset.spanScale)));
+ update(slider.value);
+}
+function conceptRank(){return conceptPage('Rank','Counting independent directions rather than counting generators.',String.raw`
+<h2>Definitions</h2><p>The rank of a matrix is the maximum number of linearly independent columns, or equivalently, rows. The rank of a lattice is the number of vectors in an integral basis.</p>
+<div class="prim-theorem"><span>Geometric interpretation</span>\[\operatorname{rank}(L)=\dim_{\mathbb R}\operatorname{span}_{\mathbb R}(L).\]</div>
+<div class="tablebox"><table><thead><tr><th>Lattice</th><th>Rank</th><th>Real span</th></tr></thead><tbody><tr><td>\(\mathbb Z(1,1)\)</td><td>1</td><td>A line</td></tr><tr><td>\(\mathbb Z(2,2)\)</td><td>1</td><td>A line</td></tr><tr><td>\(\mathbb Z(1,1)+\mathbb Z(1,-1)\)</td><td>2</td><td>\(\mathbb R^2\)</td></tr><tr><td>\(\mathbb Z^3\)</td><td>3</td><td>\(\mathbb R^3\)</td></tr></tbody></table></div>
+<p>Primitivity does not determine rank: the first two lattices have the same rank even though only the first is primitive in \(\mathbb Z^2\).</p>
+<h2>A plane inside three-dimensional space</h2>
+\[L=\mathbb Z(1,1,0)+\mathbb Z(0,1,1)\subseteq\mathbb Z^3.\]
+\[A=\begin{pmatrix}1&0\\1&1\\0&1\end{pmatrix}.\]
+<p>Its two columns are independent, so the rank is 2. Adding \(v_3=(1,2,1)=v_1+v_2\) changes neither rank nor lattice. Adding \((0,1,0)\) instead introduces a third independent direction.</p>
+<div class="concept-lab"><h3>Try adding a generator</h3><div class="concept-buttons"><button data-rank="none">Original two</button><button data-rank="dependent">Add (1,2,1)</button><button data-rank="independent">Add (0,1,0)</button></div><div id="rank-result" aria-live="polite"></div></div>
+<h2>Why row rank matters in our proof</h2><p>When a matrix has \(k\) independent columns, its row rank is also \(k\). We can select \(k\) independent rows to make an invertible square submatrix. Here rows 1 and 3 give the identity matrix; selecting the same equations determines the coefficients uniquely.</p>
+\[B=\begin{pmatrix}1&0\\0&1\end{pmatrix}.\]
+<p>This is exactly how we reduce the rectangular system in the <a href="#primitive">primitivity proof</a> to a square system, where the <a href="#concept-inverse">integer matrix inverse</a> applies.</p>`)}
+function bindRank(){const cases={none:[[[1,0],[1,1],[0,1]],2,'Two independent columns.'],dependent:[[[1,0,1],[1,1,2],[0,1,1]],2,'Column 3 equals columns 1 + 2. No new direction.'],independent:[[[1,0,0],[1,1,1],[0,1,0]],3,'The determinant is −1, so all three columns are independent.']};function show(key){const [m,r,reason]=cases[key];$('#rank-result').innerHTML='\\[A='+matrixTex(m)+',\\qquad \\operatorname{rank}(A)='+r+'\\]<p>'+reason+'</p>';renderPageMath($('#rank-result'));document.querySelectorAll('[data-rank]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rank===key)))}document.querySelectorAll('[data-rank]').forEach(b=>b.onclick=()=>show(b.dataset.rank));show('none')}
+function conceptInverse(){return conceptPage('Inverse of an integer matrix','Why an invertible integer matrix always has a rational inverse.',String.raw`
+<h2>The general formula</h2><p>Let \(B\in\mathbb Z^{n\times n}\) be square with nonzero determinant. The inverse is</p>
+<div class="prim-theorem"><span>Adjugate formula</span>\[B^{-1}=\frac{1}{\det B}\operatorname{adj}(B).\]</div>
+<p>But what is the adjugate? For each entry in row \(i\), column \(j\), delete that row and column. The determinant of the remaining matrix is the minor \(M_{ij}\). Its signed version is the cofactor:</p>
+\[C_{ij}=(-1)^{i+j}M_{ij},\qquad \operatorname{adj}(B)=C^T.\]
+<p>The signs follow a checkerboard pattern. Take the transpose of the cofactor matrix, then divide by the determinant. Since determinants of integer matrices are integers, so are all the cofactors. A nonzero determinant therefore guarantees a rational inverse.</p>
+<h3>Why does it work?</h3><p>Cofactor expansion gives</p>
+\[B\operatorname{adj}(B)=(\det B)I.\]
+<p>The diagonal entries are cofactor expansions of the determinant; off-diagonal entries expand determinants of matrices with two identical rows, hence are zero. Divide by the nonzero determinant to obtain the identity.</p>
+<h2>A familiar 2 × 2 example</h2>
+\[B=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad \det B=-2.\]
+\[C=\begin{pmatrix}-1&-1\\-1&1\end{pmatrix},\quad B^{-1}=\begin{pmatrix}1/2&1/2\\1/2&-1/2\end{pmatrix}.\]
+<p>This is why our checkerboard lattice has half-integer coefficients when we express certain ambient points in its basis.</p>
+<h2>A 3 × 3 example</h2>
+\[B=\begin{pmatrix}2&1&0\\0&1&1\\1&0&2\end{pmatrix},\quad \det B=5.\]
+<p>For the first-row, second-column cofactor, delete row 1 and column 2:</p>
+\[C_{12}=-\det\begin{pmatrix}0&1\\1&2\end{pmatrix}=1.\]
+<p>It becomes the entry at row 2, column 1 of the adjugate. Repeat for the other entries, then transpose.</p>
+\[B^{-1}=\frac15\begin{pmatrix}2&-2&1\\1&4&-2\\-1&1&2\end{pmatrix}.\]
+<div class="concept-lab"><h3>Exact inverse explorer</h3><p>Choose a preset or edit any integer entry from −9 to 9. Select an entry to inspect its minor and cofactor.</p><div class="concept-buttons"><button data-inverse="checker">Checkerboard</button><button data-inverse="three">3 × 3 example</button><button data-inverse="unit">Unimodular</button><button data-inverse="singular">Singular</button></div><div id="inverse-input"></div><div id="inverse-result" aria-live="polite"></div><div id="minor-result" aria-live="polite"></div></div>
+<h2>When is the inverse integral?</h2><p>If \(\det B=\pm1\), every entry of the inverse is an integer. Conversely, if the inverse is integral, then its determinant is an integer and</p>
+\[\det(B)\det(B^{-1})=1.\]
+<p>Both determinants are integers, so \(\det B=\pm1\). Such matrices are called unimodular. If the determinant is zero, the matrix is singular and there is no inverse.</p>
+<h2>Connection to the general lattice proof</h2><p>In the <a href="#primitive">primitivity proof</a>, we select independent rows from an integer basis matrix to produce \(Bc=w\), with \(w\in\mathbb Z^k\). Therefore</p>
+\[c=B^{-1}w\in\mathbb Q^k.\]
+<p>In fact \(|\det B|\) itself clears every denominator of \(c\): multiplying by it gives an integer vector, because \(\operatorname{adj}(B)w\) is integral. This provides another way to finish the proof without finding an LCM explicitly.</p>`)}
+const minorMatrix=(m,i,j)=>m.filter((_,r)=>r!==i).map(row=>row.filter((_,c)=>c!==j));
+function determinant(m){if(!m.length)return 1;if(m.length===1)return m[0][0];return m[0].reduce((s,x,j)=>s+x*(-1)**j*determinant(minorMatrix(m,0,j)),0)}
+const cofactors=m=>m.map((r,i)=>r.map((_,j)=>(-1)**(i+j)*determinant(minorMatrix(m,i,j))));
+const transpose=m=>m[0].map((_,j)=>m.map(r=>r[j]));
+const matrixTex=m=>'\\begin{pmatrix}'+m.map(r=>r.join('&')).join('\\\\')+'\\end{pmatrix}';
+function fractionTex(a,b){if(a===0)return '0';let g=(x,y)=>y?g(y,x%y):x;let d=g(Math.abs(a),Math.abs(b));let n=a/d*Math.sign(b),q=Math.abs(b)/d;return q===1?String(n):(n<0?'-':'')+'\\frac{'+Math.abs(n)+'}{'+q+'}'}
+function bindInverse(){
+ const presets={checker:[[1,1],[1,-1]],three:[[2,1,0],[0,1,1],[1,0,2]],unit:[[1,2],[1,3]],singular:[[1,2],[2,4]]};
+ let selected=[0,0];
+ function load(key){const m=presets[key];selected=[0,0];$('#inverse-input').innerHTML='<div class="matrix-editor" style="--n:'+m.length+'">'+m.flatMap((r,i)=>r.map((x,j)=>'<input type="number" min="-9" max="9" step="1" aria-label="Row '+(i+1)+', column '+(j+1)+'" data-mi="'+i+'" data-mj="'+j+'" value="'+x+'">')).join('')+'</div>';document.querySelectorAll('[data-mi]').forEach(el=>{el.oninput=calculate;el.onfocus=()=>{selected=[+el.dataset.mi,+el.dataset.mj];calculate()}});document.querySelectorAll('[data-inverse]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inverse===key)));calculate()}
+ function calculate(){const fields=[...document.querySelectorAll('[data-mi]')];if(fields.some(e=>e.value===''||!e.validity.valid)){ $('#inverse-result').textContent='Enter an integer between −9 and 9 in each cell.';$('#minor-result').textContent='';return}
+ const n=Math.sqrt(fields.length),m=Array.from({length:n},(_,i)=>fields.slice(i*n,(i+1)*n).map(e=>+e.value)),d=determinant(m),c=cofactors(m),adj=transpose(c);
+ const eq=(label,mat)=>'<div><span>'+label+'</span>\\['+matrixTex(mat)+'\\]</div>';
+ $('#inverse-result').innerHTML='<div class="matrix-det"><strong>Determinant: '+d+'</strong><span>'+(!d?'Singular · no inverse':Math.abs(d)===1?'Unimodular · integer inverse':'Invertible · rational, non-integral inverse')+'</span></div><div class="concept-matrices">'+eq('Cofactor matrix',c)+eq('Adjugate (transpose)',adj)+(d?eq('Exact inverse',adj.map(r=>r.map(a=>fractionTex(a,d)))):'')+'</div>';
+ const prod=m.map(r=>adj[0].map((_,j)=>r.reduce((s,x,k)=>s+x*adj[k][j],0)));
+ $('#inverse-result').innerHTML+='<p>Verification: \\(B\\operatorname{adj}(B)='+matrixTex(prod)+'='+d+'I\\).</p>';
+ const [i,j]=selected,minor=minorMatrix(m,i,j);
+ fields.forEach(e=>e.classList.toggle('selected-cell',+e.dataset.mi===i&&+e.dataset.mj===j));
+ $('#minor-result').innerHTML='<div class="minor-inspect"><strong>Inspect cofactor ('+(i+1)+', '+(j+1)+')</strong>\\[C_{'+(i+1)+(j+1)+'}=(-1)^{'+(i+1)+'+'+(j+1)+'}\\det '+matrixTex(minor)+'='+c[i][j]+'\\]<p>Delete row '+(i+1)+' and column '+(j+1)+'. This becomes entry ('+(j+1)+', '+(i+1)+') of the adjugate.</p></div>';
+ renderPageMath($('#inverse-result'));renderPageMath($('#minor-result'));
+ }
+ document.querySelectorAll('[data-inverse]').forEach(b=>b.onclick=()=>load(b.dataset.inverse));load('three')
+}
+
+const routes={'concept-span':conceptSpan,'concept-rank':conceptRank,'concept-inverse':conceptInverse,home,research,round1,round2,understanding,notebook,concepts,lab,verification,about,'ai-use':aiUse,posts:concepts};
 // Render TeX after every page navigation. Source code blocks remain verbatim.
 function renderPageMath(root) {
   if (typeof window.renderMathInElement !== 'function') {
@@ -136,5 +351,5 @@ function renderPageMath(root) {
   });
 }
 
-function route(){let id=location.hash.slice(1)||'home';const original=sourceEntries.find(x=>x.id===id);app.innerHTML=original?renderOriginal(original):notes.some(n=>n.id===id)?newNote(id):(routes[id]||home)();renderPageMath(app);let active=['round1','round2','understanding'].includes(id)?'research':notes.some(n=>n.id===id)?'notebook':id;document.querySelectorAll('nav a').forEach(a=>{let on=a.hash==='#'+active;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false');if(id==='lab')bindLab();if(id==='lattices-from-scratch')bindLatticeScratch();if(id==='notebook')document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('selected',x===b));$('#notelist').innerHTML=notelist(b.dataset.filter)});requestAnimationFrame(()=>{drawHero();drawLattice()});window.scrollTo(0,0)}
+function route(){let id=location.hash.slice(1)||'home';const original=sourceEntries.find(x=>x.id===id);app.innerHTML=original?renderOriginal(original):notes.some(n=>n.id===id)?newNote(id):(routes[id]||home)();renderPageMath(app);let active=id.startsWith('concept-')?'concepts':['round1','round2','understanding'].includes(id)?'research':notes.some(n=>n.id===id)?'notebook':id;document.querySelectorAll('nav a').forEach(a=>{let on=a.hash==='#'+active;a.classList.toggle('active',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false');if(id==='concept-span')bindSpan();if(id==='concept-rank')bindRank();if(id==='concept-inverse')bindInverse();if(id==='lab')bindLab();if(id==='primitive')bindPrimitiveNote();if(id==='lattices-from-scratch')bindLatticeScratch();if(id==='notebook')document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('selected',x===b));$('#notelist').innerHTML=notelist(b.dataset.filter)});requestAnimationFrame(()=>{drawHero();drawLattice()});window.scrollTo(0,0)}
 $('.menu').onclick=()=>{let val=$('nav').classList.toggle('open');$('.menu').setAttribute('aria-expanded',String(val))};window.addEventListener('hashchange',route);window.addEventListener('resize',()=>{drawHero();drawLattice();if(location.hash==='#lab'&&$('#d1')&&+$('#d1').value!==+$('#d2').value){const s=setup(+$('#d1').value,+$('#d2').value);drawChart(enumerate(s),+$('#tau').value)}});route();
